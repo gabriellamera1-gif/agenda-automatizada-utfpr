@@ -4,57 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistema de Agenda Automatizada Web com Validação de Conflitos</title>
-  <!-- Fonte moderna Inter (com fallback automático caso esteja sem internet) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Arquivo de estilos CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- =========================================================
-       TELA 1: LOGIN / ACESSO AO SISTEMA
+       TELA 1: LOGIN OBRIGATÓRIO COM CONTA GOOGLE
        ========================================================= -->
   <section id="tela-login" class="tela-login">
     <div class="cartao-login">
       <div class="login-topo">
         <span class="badge-disciplina">Computação 1 • UTFPR</span>
         <h1>Acesso ao Sistema de Agenda</h1>
-        <p>Entre com suas credenciais para gerenciar seus horários.</p>
+        <p>Faça login com sua conta Google para acessar e salvar seus próprios horários.</p>
       </div>
 
-      <form id="form-login" class="formulario-login">
-        <div class="campo">
-          <label for="login-usuario">Usuário / E-mail</label>
-          <input 
-            type="text" 
-            id="login-usuario" 
-            placeholder="admin@utfpr.edu.br" 
-            required
-          >
-        </div>
-
-        <div class="campo">
-          <label for="login-senha">Senha</label>
-          <input 
-            type="password" 
-            id="login-senha" 
-            placeholder="Digite sua senha" 
-            required
-          >
-        </div>
-
-        <!-- Mensagem de erro caso usuário ou senha estejam incorretos -->
+      <div class="formulario-login">
         <div id="erro-login" class="mensagem-status status-erro oculto" role="alert"></div>
 
-        <button type="submit" class="btn-primario btn-largura-total">Entrar</button>
+        <button type="button" id="btn-login-google" class="btn-primario btn-largura-total">
+          Entrar com Google
+        </button>
 
-        <!-- Aviso discreto com os dados prontos para demonstração -->
         <p class="aviso-demo">
-          Acesso de demonstração: <strong>usuario:</strong> admin@utfpr.edu.br | <strong>senha:</strong> 1234
+          Cada conta Google possui sua própria agenda isolada e salva na nuvem.
         </p>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -63,7 +41,6 @@
        ========================================================= -->
   <div id="tela-agenda" class="container-principal oculto">
     
-    <!-- Cabeçalho moderno com badge da disciplina, saudação e botão Sair -->
     <header class="cabecalho">
       <div class="cabecalho-titulo">
         <span class="badge-disciplina">Computação 1 • UTFPR</span>
@@ -77,7 +54,6 @@
       </div>
     </header>
 
-    <!-- Painel de resumo rápido com contador dinâmico -->
     <section class="painel-resumo" aria-label="Resumo da agenda">
       <div class="resumo-info">
         <span class="resumo-rotulo">Total de compromissos agendados</span>
@@ -88,7 +64,6 @@
       </div>
     </section>
 
-    <!-- Cartão do formulário de novo agendamento -->
     <section class="cartao">
       <h2>Novo Compromisso</h2>
 
@@ -131,11 +106,9 @@
         <button type="submit" class="btn-primario btn-agendar">Verificar e Agendar</button>
       </form>
 
-      <!-- Área de feedback visual (sucesso ou erro de validação) -->
       <div id="mensagem-status" class="mensagem-status oculto" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- Cartão da lista de compromissos agendados -->
     <section class="cartao">
       <h2>Compromissos Agendados</h2>
 
@@ -154,7 +127,6 @@
               <th>Ação</th>
             </tr>
           </thead>
-          <!-- Preenchido dinamicamente pelo JavaScript -->
           <tbody id="lista-compromissos"></tbody>
         </table>
       </div>
@@ -181,7 +153,7 @@
     </div>
   </div>
 
-  <!-- Arquivo JavaScript carregado ao final -->
-  <script src="script.js"></script>
+  <!-- Carregado como módulo para usar o Firebase SDK modular -->
+  <script type="module" src="script.js"></script>
 </body>
 </html>
