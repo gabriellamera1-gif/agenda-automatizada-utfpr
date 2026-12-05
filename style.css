@@ -1,0 +1,547 @@
+/* =========================================================
+   1. VARIÁVEIS DE DESIGN E RESET GLOBAL
+   ========================================================= */
+:root {
+  --cor-primaria: #2563eb;
+  --cor-primaria-hover: #1d4ed8;
+  --cor-azul-escuro: #0f172a;
+  --cor-texto: #1e293b;
+  --cor-texto-suave: #64748b;
+  --cor-borda: #e2e8f0;
+  --cor-fundo-input: #f8fafc;
+  --cor-sucesso-bg: #dcfce7;
+  --cor-sucesso-texto: #166534;
+  --cor-sucesso-borda: #86efac;
+  --cor-erro-bg: #fee2e2;
+  --cor-erro-texto: #991b1b;
+  --cor-erro-borda: #fca5a5;
+  --cor-alerta: #d97706;
+  --cor-alerta-hover: #b45309;
+  --sombra-cartao: 0 10px 25px rgba(15, 23, 42, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+  background-attachment: fixed;
+  color: var(--cor-texto);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* Classe utilitária para esconder elementos */
+.oculto {
+  display: none !important;
+}
+
+/* =========================================================
+   2. COMPONENTES REUTILIZÁVEIS (BADGE, CAMPOS, BOTÕES)
+   ========================================================= */
+.badge-disciplina {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1e40af;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.campo input {
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: var(--cor-fundo-input);
+  font-family: inherit;
+  font-size: 0.96rem;
+  color: var(--cor-texto);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.campo input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.btn-primario {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-primaria-hover);
+}
+
+.btn-primario:active {
+  transform: scale(0.99);
+}
+
+.btn-largura-total {
+  width: 100%;
+}
+
+/* =========================================================
+   3. TELA DE LOGIN CENTRALIZADA
+   ========================================================= */
+.tela-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cartao-login {
+  width: 100%;
+  max-width: 430px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 34px 30px;
+  box-shadow: var(--sombra-cartao);
+  animation: surgirSuave 0.35s ease;
+}
+
+.login-topo {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-topo h1 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--cor-azul-escuro);
+  margin-bottom: 6px;
+}
+
+.login-topo p {
+  font-size: 0.92rem;
+  color: var(--cor-texto-suave);
+}
+
+.formulario-login {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aviso-demo {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  background-color: #f1f5f9;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px dashed #cbd5e1;
+}
+
+/* =========================================================
+   4. LAYOUT PRINCIPAL DA AGENDA E CABEÇALHO
+   ========================================================= */
+.container-principal {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 18px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: surgirSuave 0.35s ease;
+}
+
+.cabecalho {
+  background-color: rgba(255, 255, 255, 0.97);
+  border-radius: 16px;
+  padding: 22px 26px;
+  box-shadow: var(--sombra-cartao);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cabecalho-titulo h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cor-azul-escuro);
+}
+
+.subtitulo {
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+  margin-top: 2px;
+}
+
+.cabecalho-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.saudacao {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+  background-color: #f1f5f9;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.btn-sair {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-sair:hover {
+  background-color: #dc2626;
+}
+
+/* =========================================================
+   5. PAINEL DE RESUMO (CONTADOR DINÂMICO)
+   ========================================================= */
+.painel-resumo {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 18px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--sombra-cartao);
+}
+
+.resumo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resumo-rotulo {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.resumo-subtitulo {
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.resumo-contador {
+  background-color: rgba(37, 99, 235, 0.25);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
+  font-size: 1.7rem;
+  font-weight: 700;
+  min-width: 64px;
+  height: 54px;
+  padding: 0 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   6. CARTÕES, FORMULÁRIO DA AGENDA E STATUS
+   ========================================================= */
+.cartao {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: var(--sombra-cartao);
+}
+
+.cartao h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--cor-azul-escuro);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.formulario-agenda {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.campo-descricao,
+.btn-agendar {
+  grid-column: 1 / -1;
+}
+
+.mensagem-status {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-sucesso {
+  background-color: var(--cor-sucesso-bg);
+  color: var(--cor-sucesso-texto);
+  border: 1px solid var(--cor-sucesso-borda);
+}
+
+.status-erro {
+  background-color: var(--cor-erro-bg);
+  color: var(--cor-erro-texto);
+  border: 1px solid var(--cor-erro-borda);
+}
+
+/* =========================================================
+   7. TABELA DE COMPROMISSOS
+   ========================================================= */
+.mensagem-vazia {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  padding: 24px 12px;
+  font-size: 0.95rem;
+}
+
+.tabela-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 13px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+  font-size: 0.93rem;
+}
+
+th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.pill-duracao {
+  display: inline-block;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+  font-size: 0.82rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.btn-cancelar {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-cancelar:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+/* =========================================================
+   8. MODAL DE ALARME E DECISÃO DE CONFLITO
+   ========================================================= */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-cartao {
+  width: 100%;
+  max-width: 500px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 28px 24px;
+  border-top: 6px solid #dc2626;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  animation: alertaModal 0.3s ease;
+}
+
+.modal-icone {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background-color: #fee2e2;
+  color: #dc2626;
+  font-size: 1.8rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fca5a5;
+}
+
+.modal-cartao h2 {
+  font-size: 1.28rem;
+  color: #991b1b;
+  margin-bottom: 12px;
+}
+
+.modal-texto {
+  font-size: 0.96rem;
+  color: #334155;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 22px;
+}
+
+.modal-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-secundario {
+  background-color: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-secundario:hover {
+  background-color: #e2e8f0;
+}
+
+.btn-alerta {
+  background-color: var(--cor-alerta);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-alerta:hover {
+  background-color: var(--cor-alerta-hover);
+}
+
+/* =========================================================
+   9. ANIMAÇÕES E RESPONSIVIDADE
+   ========================================================= */
+@keyframes surgirSuave {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes alertaModal {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 720px) {
+  .formulario-agenda {
+    grid-template-columns: 1fr;
+  }
+
+  .cabecalho {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cabecalho-usuario {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .cartao,
+  .cartao-login {
+    padding: 20px;
+  }
+}

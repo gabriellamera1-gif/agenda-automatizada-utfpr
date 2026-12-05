@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Agenda Automatizada Web com Validação de Conflitos</title>
+  <!-- Fonte moderna Inter (com fallback automático caso esteja sem internet) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Arquivo de estilos CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       TELA 1: LOGIN / ACESSO AO SISTEMA
+       ========================================================= -->
+  <section id="tela-login" class="tela-login">
+    <div class="cartao-login">
+      <div class="login-topo">
+        <span class="badge-disciplina">Computação 1 • UTFPR</span>
+        <h1>Acesso ao Sistema de Agenda</h1>
+        <p>Entre com suas credenciais para gerenciar seus horários.</p>
+      </div>
+
+      <form id="form-login" class="formulario-login">
+        <div class="campo">
+          <label for="login-usuario">Usuário / E-mail</label>
+          <input 
+            type="text" 
+            id="login-usuario" 
+            placeholder="admin@utfpr.edu.br" 
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="login-senha">Senha</label>
+          <input 
+            type="password" 
+            id="login-senha" 
+            placeholder="Digite sua senha" 
+            required
+          >
+        </div>
+
+        <!-- Mensagem de erro caso usuário ou senha estejam incorretos -->
+        <div id="erro-login" class="mensagem-status status-erro oculto" role="alert"></div>
+
+        <button type="submit" class="btn-primario btn-largura-total">Entrar</button>
+
+        <!-- Aviso discreto com os dados prontos para demonstração -->
+        <p class="aviso-demo">
+          Acesso de demonstração: <strong>usuario:</strong> admin@utfpr.edu.br | <strong>senha:</strong> 1234
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TELA 2: SISTEMA PRINCIPAL DA AGENDA (EXIBIDA APÓS LOGIN)
+       ========================================================= -->
+  <div id="tela-agenda" class="container-principal oculto">
+    
+    <!-- Cabeçalho moderno com badge da disciplina, saudação e botão Sair -->
+    <header class="cabecalho">
+      <div class="cabecalho-titulo">
+        <span class="badge-disciplina">Computação 1 • UTFPR</span>
+        <h1>Sistema de Agenda Automatizada Web</h1>
+        <p class="subtitulo">Controle de compromissos com validação inteligente de conflitos</p>
+      </div>
+
+      <div class="cabecalho-usuario">
+        <span id="saudacao-usuario" class="saudacao">Olá, utilizador</span>
+        <button type="button" id="btn-sair" class="btn-sair">Sair</button>
+      </div>
+    </header>
+
+    <!-- Painel de resumo rápido com contador dinâmico -->
+    <section class="painel-resumo" aria-label="Resumo da agenda">
+      <div class="resumo-info">
+        <span class="resumo-rotulo">Total de compromissos agendados</span>
+        <span class="resumo-subtitulo">Horários protegidos contra sobreposição</span>
+      </div>
+      <div class="resumo-contador">
+        <span id="contador-compromissos">0</span>
+      </div>
+    </section>
+
+    <!-- Cartão do formulário de novo agendamento -->
+    <section class="cartao">
+      <h2>Novo Compromisso</h2>
+
+      <form id="form-agenda" class="formulario-agenda">
+        <div class="campo">
+          <label for="data">Data</label>
+          <input type="date" id="data" required>
+        </div>
+
+        <div class="campo">
+          <label for="horario">Horário de Início</label>
+          <input type="time" id="horario" required>
+        </div>
+
+        <div class="campo">
+          <label for="duracao">Previsão de Tempo (minutos)</label>
+          <input 
+            type="number" 
+            id="duracao" 
+            min="5" 
+            max="1440" 
+            step="5" 
+            value="60" 
+            placeholder="Ex: 60" 
+            required
+          >
+        </div>
+
+        <div class="campo campo-descricao">
+          <label for="descricao">Breve Descrição do Compromisso</label>
+          <input 
+            type="text" 
+            id="descricao" 
+            placeholder="Ex: Reunião de projeto de Computação 1" 
+            maxlength="100" 
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn-primario btn-agendar">Verificar e Agendar</button>
+      </form>
+
+      <!-- Área de feedback visual (sucesso ou erro de validação) -->
+      <div id="mensagem-status" class="mensagem-status oculto" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Cartão da lista de compromissos agendados -->
+    <section class="cartao">
+      <h2>Compromissos Agendados</h2>
+
+      <p id="mensagem-vazia" class="mensagem-vazia">
+        Nenhum compromisso agendado até o momento. Utilize o formulário acima para começar.
+      </p>
+
+      <div class="tabela-container">
+        <table id="tabela-compromissos">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Horário</th>
+              <th>Duração</th>
+              <th>Compromisso</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <!-- Preenchido dinamicamente pelo JavaScript -->
+          <tbody id="lista-compromissos"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE ALARME E DECISÃO QUANDO HÁ CONFLITO DE HORÁRIO
+       ========================================================= -->
+  <div id="modal-conflito" class="modal-fundo oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+    <div class="modal-cartao">
+      <div class="modal-icone" aria-hidden="true">!</div>
+      <h2 id="titulo-modal">Conflito de Horário Detectado</h2>
+      <p id="texto-conflito" class="modal-texto"></p>
+
+      <div class="modal-acoes">
+        <button type="button" id="btn-manter" class="btn-secundario">
+          Manter o compromisso já agendado
+        </button>
+        <button type="button" id="btn-substituir" class="btn-alerta">
+          Substituir pelo novo compromisso
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arquivo JavaScript carregado ao final -->
+  <script src="script.js"></script>
+</body>
+</html>
